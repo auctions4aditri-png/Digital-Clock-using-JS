@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title> Smart Daily Planner</title>
+        <style>
+            body {
+                font-family: Arial;
+                text-align: center;
+                padding: 20px;
+                background: #ffe7a0;
+            }
+            .box {
+                background: gold;
+                padding: 20px;
+                margin: 20px auto;
+                width: 300px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            button {
+                padding: 10px;
+                margin-top: 10px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+
+        <h1> 📱🗓️📋 Smart Daily Planner 📋🗓️📱 </h1>
+
+        <div class="box">
+            <h2 id="date"></h2>
+            <h3 id="time"></h3>
+            <h3 id="greeting"></h3>
+        </div>
+
+        <div class="box">
+            <h2> 🎂🧁 Age Calculator 🧁🎂 </h2>
+            <input type="date" id="dob">
+            <br>
+            <button onclick="calculateAge()"> Calculate Age </button>
+            <p id="ageResult"></p>
+            <p id="birthdayResult"></p>
+        </div>
+
+        <script>
+            // Live Date & Time
+            function updateDateTime() {
+                const now = new Date();
+
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById("time").innerText = now.
+                toLocaleDateString('en-UK', options);
+
+                document.getElementById("time").innerText = now.
+                toLocaleTimeString();
+            }
+        </script>
+    </body>
+</html>
